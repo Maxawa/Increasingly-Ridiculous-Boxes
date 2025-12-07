@@ -1,15 +1,21 @@
 import random
 boxes = [False, False, False]
-boxes[random.randint(0,2)] = True;
+prizeLocation = random.randint(0,2)
+boxes[prizeLocation] = True
 print(boxes)
 #great it picked the true box, now we start making statements
-
+statementsLeft = ["N"]
+statementsMid = ["N"]
+statementsRight = ["N"]
+statements = [statementsLeft, statementsMid, statementsRight]
+statements[prizeLocation][0] = "C"
+#we represent statements in the form of a context-free language
+# N: Box without prize, C: Box with prize
+# Tn : Box n is true,    Fn: Box n is false
+# TODO: Figure out the rules for what can and cannot be replaced
+#finalize statements
 basicContains = "This box contains the prize"
 basicNotContains = "This box does not contain the prize"
-
-statementsLeft = ["insert statement", "and", "this", "one", "too"]
-statementsMid = ["insert statement", "this box might contain the gems. maybe. who knows"]
-statementsRight = ["insert statement"]
 #play the game
 maxLeft = len(max(statementsLeft, key=len))
 maxMid = len(max(statementsMid, key=len))
